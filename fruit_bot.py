@@ -8,9 +8,6 @@ from discord.ext import commands
 
 EXTRA_BAD_WORDS = []  # add your own here, e.g. ["word1", "word2"]
 INVITES = re.compile(r"(discord\.gg|discord(app)?\.com/invite)/", re.I)
-FRUITS = ["apple", "banana", "grapes", "strawberry", "watermelon",
-          "pineapple", "kiwi", "peach", "cherry", "mango"]
-FRUIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fruits")
 profanity.load_censor_words()  # loads a built-in list of hundreds of bad words
 profanity.add_censor_words(EXTRA_BAD_WORDS)
 
@@ -128,12 +125,6 @@ async def on_message(message):
 
 
 # ---------- Commands ----------
-@bot.command(help="Get a random fruit")
-async def fruit(ctx):
-    name = random.choice(FRUITS)
-    await ctx.send(name.title(), file=discord.File(os.path.join(FRUIT_DIR, f"{name}.png")))
-
-
 @bot.command(help="Roll a die, e.g. !roll 20")
 async def roll(ctx, sides: int = 6):
     await ctx.send(f"You rolled {random.randint(1, max(2, min(sides, 1000)))}")
